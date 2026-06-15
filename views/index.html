@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder — Export Your Resume as PDF</title>
+  <meta name="description" content="Build, customize, and export your professional resume as a PDF. Choose from Classic or Modern templates. Free to use.">
+
+  <!-- Google Fonts: Outfit for titles, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons for editor -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- App Styles (served from /public/style.css via Express) -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar / Control Panel -->
+    <aside class="sidebar no-print">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i data-lucide="sparkles" class="logo-icon"></i>
+          <h1>Resume Editor</h1>
+        </div>
+        <p class="subtitle">Customize, Edit &amp; Export PDF</p>
+      </div>
+
+      <div class="controls-card">
+        <button id="toggle-template" class="btn btn-primary">
+          <i data-lucide="layout"></i>
+          <span>Switch Template</span>
+        </button>
+        <button id="print-pdf" class="btn btn-success">
+          <i data-lucide="printer"></i>
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+
+      <div class="editor-tabs">
+        <div class="tabs-nav">
+          <button class="tab-btn active" data-tab="info">Info</button>
+          <button class="tab-btn" data-tab="skills">Skills</button>
+          <button class="tab-btn" data-tab="experience">Experience</button>
+          <button class="tab-btn" data-tab="projects">Projects</button>
+          <button class="tab-btn" data-tab="edu-certs">Edu/Certs</button>
+        </div>
+
+        <div class="tabs-content">
+          <!-- Info Tab -->
+          <div class="tab-pane active" id="tab-info">
+            <h3>Personal &amp; Contact Info</h3>
+            <div id="container-info"></div>
+          </div>
+
+          <!-- Skills Tab -->
+          <div class="tab-pane" id="tab-skills">
+            <div class="section-title-row">
+              <h3>Technical Skills</h3>
+              <button id="add-skill-group" class="btn-icon" title="Add Skill Group">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+            <div id="container-skills"></div>
+          </div>
+
+          <!-- Experience Tab -->
+          <div class="tab-pane" id="tab-experience">
+            <div class="section-title-row">
+              <h3>Work Experience</h3>
+              <button id="add-experience" class="btn-icon" title="Add Experience">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+            <div id="container-experience"></div>
+          </div>
+
+          <!-- Projects Tab -->
+          <div class="tab-pane" id="tab-projects">
+            <div class="section-title-row">
+              <h3>Projects</h3>
+              <button id="add-project" class="btn-icon" title="Add Project">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+            <div id="container-projects"></div>
+          </div>
+
+          <!-- Education & Certifications Tab -->
+          <div class="tab-pane" id="tab-edu-certs">
+            <div class="section-title-row">
+              <h3>Education</h3>
+              <button id="add-education" class="btn-icon" title="Add Education">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+            <div id="container-education"></div>
+
+            <div class="section-title-row" style="margin-top: 24px;">
+              <h3>Certifications &amp; Achievements</h3>
+              <button id="add-cert" class="btn-icon" title="Add Certification">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+            <div id="container-certs"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Resume Live Preview Canvas -->
+    <main class="preview-area" id="preview-area">
+      <!-- paper-scaler sizes to the scaled dimensions so scrollbar is correct -->
+      <div class="paper-scaler" id="paper-scaler">
+        <div id="resume-paper" class="resume-paper template-classic">
+          <!-- Rendered dynamically by script.js based on selected template -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast notification container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- App Logic (served from /public/script.js via Express) -->
+  <script src="/script.js"></script>
+</body>
+</html>
